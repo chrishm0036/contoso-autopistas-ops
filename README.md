@@ -15,7 +15,7 @@ pytest -v --cov=app --cov-fail-under=80
 
 ## Endpoints
 
-`/` dashboard · `/health` status + version + commit SHA · `/api/resumen` · `/api/plazas` · `/api/incidencias`
+`/` dashboard · `/health` status + version + commit SHA · `/api/resumen` · `/api/plazas` · `/api/incidencias` · `/api/incidencias.csv` (download)
 
 ## Delivery pipeline (what the demo shows)
 

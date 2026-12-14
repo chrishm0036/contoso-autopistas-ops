@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import List
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from app.models import Incidencia, Plaza, Resumen
@@ -49,3 +49,12 @@ def plazas():
 @app.get("/api/incidencias", response_model=List[Incidencia])
 def incidencias():
     return service.list_incidencias()
+
+
+@app.get("/api/incidencias.csv")
+def incidencias_csv():
+    return Response(
+        content=service.incidencias_csv(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="incidencias.csv"'},
+    )
