@@ -53,11 +53,13 @@ else
   done
   [ "$state" = "CLEAN" ] || { log "  checks did not go green in time (state=$state); PR #$pr left open"; exit 1; }
   # Rebase merge keeps the commit author (squash would use the account's primary email).
-  gh pr merge "$pr" -R "$REPO" --rebase >/dev/null && log "  merged PR #$pr"
+  if gh pr merge "$pr" -R "$REPO" --rebase >/dev/null; then log "  merged PR #$pr"; else log "  MERGE FAILED for PR #$pr"; exit 1; fi
 fi
 
 log "4/4 checking the live site"
 main_sha=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+main_tree=$(gh api "repos/$REPO/git/commits/$main_sha" --jq .tree.sha)
+[ "$main_tree" = "$base_tree" ] || { log "main does not match the baseline tree after the reset"; exit 1; }
 short="${main_sha:0:7}"
 live() { curl -s -m 15 "$APP_URL/health" | python3 -c "import sys,json;print(json.load(sys.stdin).get('sha',''))" 2>/dev/null || true; }
 if [ "$(live)" != "$short" ]; then

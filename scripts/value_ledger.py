@@ -101,13 +101,14 @@ def main():
     print("| Step | Timestamp (UTC) | Since previous step | Typical manual equivalent |")
     print("|---|---|---|---|")
     prev = None
-    for label, when in events:
-        if when is None:
-            print(f"| {label} | not available | - | |")
-            continue
+    # Chronological order, so "since previous step" is never negative (e.g. a late Copilot review).
+    for label, when in sorted((e for e in events if e[1]), key=lambda e: e[1]):
         delta = fmt(when - prev) if prev else "-"
         print(f"| {label} | {when.isoformat()}Z | {delta} | |")
         prev = when
+    for label, when in events:
+        if when is None:
+            print(f"| {label} | not available | - | |")
     start = issue_created or events[1][1]
     end = health_live or deploy_done or ts(pr["merged_at"])
     if end:
