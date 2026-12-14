@@ -1,4 +1,6 @@
 """Business logic: reads the embedded seed data and computes dashboard figures."""
+import csv
+import io
 import json
 from pathlib import Path
 from typing import List
@@ -26,6 +28,22 @@ class OperationsService:
 
     def list_incidencias(self) -> List[Incidencia]:
         return list(self._incidencias)
+
+    def incidencias_csv(self) -> str:
+        output = io.StringIO(newline="")
+        writer = csv.writer(output)
+        writer.writerow(["id", "plaza", "prioridad", "descripcion", "estado", "abierta_desde"])
+        nombres = {plaza.id: plaza.nombre for plaza in self._plazas}
+        for incidencia in self._incidencias:
+            writer.writerow([
+                incidencia.id,
+                nombres.get(incidencia.plaza_id, incidencia.plaza_id),
+                incidencia.prioridad,
+                incidencia.descripcion,
+                incidencia.estado,
+                incidencia.abierta_desde,
+            ])
+        return output.getvalue()
 
     def resumen(self) -> Resumen:
         total = len(self._plazas)
