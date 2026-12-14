@@ -2,42 +2,23 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contoso Autopistas - Centro de Operaciones</title>
-<link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-<header class="cabecera">
-  <div class="marca">
-    <span class="logo" aria-hidden="true">CA</span>
-    <div>
-      <h1>Contoso Autopistas</h1>
-      <p>Centro de Operaciones</p>
-    </div>
-  </div>
-</header>
-<main>
-  <section class="kpis" aria-label="Indicadores principales" id="kpis">
-    <article class="kpi"><h2>Carriles abiertos</h2><p class="valor" id="kpi-carriles">...</p></article>
-    <article class="kpi kpi-critico"><h2>Incidencias críticas</h2><p class="valor" id="kpi-criticas">...</p></article>
-    <article class="kpi"><h2>Tiempo medio de tránsito</h2><p class="valor" id="kpi-tiempo">...</p></article>
-  </section>
-  <section>
-    <h2 class="titulo">Plazas de peaje</h2>
-    <div class="tabla-wrap" tabindex="0" role="region" aria-label="Tabla de plazas de peaje"><table id="plazas">
-      <thead><tr><th>Plaza</th><th>Autopista</th><th>Carriles abiertos</th><th>Carriles totales</th><th>Tiempo medio (s)</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </section>
-  <section>
-    <h2 class="titulo">Incidencias</h2>
-    <div class="tabla-wrap" tabindex="0" role="region" aria-label="Tabla de incidencias"><table id="incidencias">
-      <thead><tr><th>Id</th><th>Plaza</th><th>Prioridad</th><th>Descripción</th><th>Estado</th><th>Abierta desde</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </section>
-</main>
-<footer class="pie"><p id="pie">Versión: ...</p></footer>
+<h1>Contoso Autopistas - Centro de Operaciones</h1>
+<p id="resumen">Cargando...</p>
+<h2>Plazas de peaje</h2>
+<table border="1" id="plazas">
+<thead><tr><th>Plaza</th><th>Autopista</th><th>Carriles abiertos</th><th>Carriles totales</th><th>Tiempo medio (s)</th></tr></thead>
+<tbody></tbody>
+</table>
+<h2>Incidencias</h2>
+<table border="1" id="incidencias">
+<thead><tr><th>Id</th><th>Plaza</th><th>Prioridad</th><th>Descripcion</th><th>Estado</th><th>Abierta desde</th></tr></thead>
+<tbody></tbody>
+</table>
+<hr>
+<p id="pie">Version: ...</p>
 <script src="/static/app.js"></script>
 </body>
 </html>
