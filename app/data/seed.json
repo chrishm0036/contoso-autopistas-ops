@@ -1,0 +1,270 @@
+{
+ "plazas": [
+  {
+   "id": 1,
+   "nombre": "Plaza Ribera Alta",
+   "autopista": "Autopista Demo A-1",
+   "carriles_totales": 6,
+   "carriles_abiertos": 5,
+   "tiempo_medio_s": 38
+  },
+  {
+   "id": 2,
+   "nombre": "Plaza Valle Norte",
+   "autopista": "Autopista Demo A-1",
+   "carriles_totales": 4,
+   "carriles_abiertos": 4,
+   "tiempo_medio_s": 31
+  },
+  {
+   "id": 3,
+   "nombre": "Plaza Costa Dorada",
+   "autopista": "Autopista Demo A-2",
+   "carriles_totales": 8,
+   "carriles_abiertos": 6,
+   "tiempo_medio_s": 47
+  },
+  {
+   "id": 4,
+   "nombre": "Plaza Sierra Baja",
+   "autopista": "Autopista Demo A-2",
+   "carriles_totales": 4,
+   "carriles_abiertos": 3,
+   "tiempo_medio_s": 52
+  },
+  {
+   "id": 5,
+   "nombre": "Plaza Puente Viejo",
+   "autopista": "Autopista Demo A-3",
+   "carriles_totales": 6,
+   "carriles_abiertos": 6,
+   "tiempo_medio_s": 29
+  },
+  {
+   "id": 6,
+   "nombre": "Plaza Llano Central",
+   "autopista": "Autopista Demo A-3",
+   "carriles_totales": 8,
+   "carriles_abiertos": 7,
+   "tiempo_medio_s": 35
+  },
+  {
+   "id": 7,
+   "nombre": "Plaza Monte Alto",
+   "autopista": "Autopista Demo A-4",
+   "carriles_totales": 4,
+   "carriles_abiertos": 2,
+   "tiempo_medio_s": 66
+  },
+  {
+   "id": 8,
+   "nombre": "Plaza Rio Seco",
+   "autopista": "Autopista Demo A-4",
+   "carriles_totales": 6,
+   "carriles_abiertos": 5,
+   "tiempo_medio_s": 41
+  }
+ ],
+ "incidencias": [
+  {
+   "id": 1,
+   "plaza_id": 1,
+   "prioridad": "critica",
+   "descripcion": "Barrera del carril 3 bloqueada",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T07:12:00"
+  },
+  {
+   "id": 2,
+   "plaza_id": 7,
+   "prioridad": "critica",
+   "descripcion": "Fallo de energía en cabina",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T06:40:00"
+  },
+  {
+   "id": 3,
+   "plaza_id": 4,
+   "prioridad": "critica",
+   "descripcion": "Colisión leve en carril de entrada",
+   "estado": "en_curso",
+   "abierta_desde": "2026-12-14T08:05:00"
+  },
+  {
+   "id": 4,
+   "plaza_id": 3,
+   "prioridad": "alta",
+   "descripcion": "Lector de telepeaje sin respuesta",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T07:55:00"
+  },
+  {
+   "id": 5,
+   "plaza_id": 7,
+   "prioridad": "alta",
+   "descripcion": "Cola superior a 400 m",
+   "estado": "en_curso",
+   "abierta_desde": "2026-12-14T08:20:00"
+  },
+  {
+   "id": 6,
+   "plaza_id": 8,
+   "prioridad": "alta",
+   "descripcion": "Cámara de matrícula desenfocada",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T06:15:00"
+  },
+  {
+   "id": 7,
+   "plaza_id": 2,
+   "prioridad": "media",
+   "descripcion": "Semáforo de carril intermitente",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-13T22:30:00"
+  },
+  {
+   "id": 8,
+   "plaza_id": 1,
+   "prioridad": "media",
+   "descripcion": "Pantalla de tarifas con retraso",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T05:50:00"
+  },
+  {
+   "id": 9,
+   "plaza_id": 3,
+   "prioridad": "media",
+   "descripcion": "Sensor de vehículo pesado descalibrado",
+   "estado": "en_curso",
+   "abierta_desde": "2026-12-13T19:10:00"
+  },
+  {
+   "id": 10,
+   "plaza_id": 5,
+   "prioridad": "media",
+   "descripcion": "Ruido anómalo en barrera 2",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T04:45:00"
+  },
+  {
+   "id": 11,
+   "plaza_id": 6,
+   "prioridad": "media",
+   "descripcion": "Fallo intermitente de red local",
+   "estado": "en_curso",
+   "abierta_desde": "2026-12-14T03:20:00"
+  },
+  {
+   "id": 12,
+   "plaza_id": 4,
+   "prioridad": "media",
+   "descripcion": "Señal de carril cerrado dañada",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-13T17:00:00"
+  },
+  {
+   "id": 13,
+   "plaza_id": 8,
+   "prioridad": "baja",
+   "descripcion": "Limpieza pendiente en cabina",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-13T12:00:00"
+  },
+  {
+   "id": 14,
+   "plaza_id": 2,
+   "prioridad": "baja",
+   "descripcion": "Bombilla fundida en marquesina",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-12T20:00:00"
+  },
+  {
+   "id": 15,
+   "plaza_id": 5,
+   "prioridad": "baja",
+   "descripcion": "Pintura de carril desgastada",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-10T09:00:00"
+  },
+  {
+   "id": 16,
+   "plaza_id": 6,
+   "prioridad": "baja",
+   "descripcion": "Papelera llena en zona de descanso",
+   "estado": "resuelta",
+   "abierta_desde": "2026-12-14T02:00:00"
+  },
+  {
+   "id": 17,
+   "plaza_id": 1,
+   "prioridad": "baja",
+   "descripcion": "Actualización de firmware pendiente",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-11T10:30:00"
+  },
+  {
+   "id": 18,
+   "plaza_id": 3,
+   "prioridad": "baja",
+   "descripcion": "Etiqueta de carril ilegible",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-09T08:15:00"
+  },
+  {
+   "id": 19,
+   "plaza_id": 7,
+   "prioridad": "media",
+   "descripcion": "Termostato de cabina averiado",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-13T14:40:00"
+  },
+  {
+   "id": 20,
+   "plaza_id": 4,
+   "prioridad": "alta",
+   "descripcion": "Cámara de seguridad sin imagen",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T01:10:00"
+  },
+  {
+   "id": 21,
+   "plaza_id": 2,
+   "prioridad": "baja",
+   "descripcion": "Control de acceso a oficina pendiente",
+   "estado": "resuelta",
+   "abierta_desde": "2026-12-12T15:00:00"
+  },
+  {
+   "id": 22,
+   "plaza_id": 8,
+   "prioridad": "media",
+   "descripcion": "Pantalla de carril con píxeles muertos",
+   "estado": "en_curso",
+   "abierta_desde": "2026-12-13T09:25:00"
+  },
+  {
+   "id": 23,
+   "plaza_id": 5,
+   "prioridad": "alta",
+   "descripcion": "Interfono de asistencia sin audio",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T07:30:00"
+  },
+  {
+   "id": 24,
+   "plaza_id": 6,
+   "prioridad": "critica",
+   "descripcion": "Corte de comunicaciones con centro de control",
+   "estado": "abierta",
+   "abierta_desde": "2026-12-14T08:40:00"
+  },
+  {
+   "id": 25,
+   "plaza_id": 3,
+   "prioridad": "baja",
+   "descripcion": "Revisión de extintores programada",
+   "estado": "resuelta",
+   "abierta_desde": "2026-12-08T11:00:00"
+  }
+ ]
+}

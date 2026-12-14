@@ -1,0 +1,52 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+env:
+  APP_NAME: contoso-autopistas-ops-5829
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Required reviewers can be added to this environment (Settings > Environments > production)
+    # so that a human approves every production deploy.
+    environment:
+      name: production
+      url: https://contoso-autopistas-ops-5829.azurewebsites.net
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt && pytest -q
+      - name: Stamp version and commit SHA
+        run: |
+          SHORT="${GITHUB_SHA::7}"
+          echo "{\"version\": \"1.0.${GITHUB_RUN_NUMBER}\", \"sha\": \"${SHORT}\"}" > app/build_info.json
+          cat app/build_info.json
+      - run: zip -qr app.zip app requirements.txt
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.APP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: app.zip
+      - name: Smoke test - /health must report the new commit
+        run: |
+          SHORT="${GITHUB_SHA::7}"
+          URL="https://${APP_NAME}.azurewebsites.net/health"
+          for i in $(seq 1 40); do
+            BODY=$(curl -s -m 15 "$URL" || true)
+            echo "attempt $i: $BODY"
+            if echo "$BODY" | grep -q "\"sha\":\"${SHORT}\""; then
+              echo "OK: new commit ${SHORT} is live"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::/health did not report commit ${SHORT} in time"; exit 1
