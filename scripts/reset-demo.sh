@@ -3,7 +3,7 @@
 #  1. closes open demo PRs (not Dependabot, not PRs labelled "keep-open" such as the pre-run cloud-agent PR)
 #  2. reopens closed issues labelled "demo-change"
 #  3. if main's file tree differs from the tag demo-baseline, opens a PR that restores that tree and merges
-#     it once the required checks pass. No force-push, so the ruleset stays untouched. Nothing is deleted.
+#     it (rebase merge) once the required checks pass. No force-push, so the ruleset stays untouched. Nothing is deleted.
 #  4. makes sure the live site shows the current main commit (re-runs Deploy if not)
 # Usage: scripts/reset-demo.sh [OWNER/REPO]
 set -euo pipefail
@@ -37,8 +37,11 @@ if [ "$base_tree" = "$main_tree" ]; then
   log "  main already matches the baseline tree"
 else
   branch="reset/baseline-$(date -u +%Y%m%d-%H%M%S)"
+  # Author with the GitHub noreply address so no personal email lands in public history.
+  me=$(gh api user --jq .login); noreply="$(gh api user --jq .id)+$me@users.noreply.github.com"
   new=$(gh api "repos/$REPO/git/commits" -f message="Restore plain baseline for the demo" -f tree="$base_tree" \
-        -f "parents[]=$main_sha" --jq .sha)
+        -f "parents[]=$main_sha" -f "author[name]=$me" -f "author[email]=$noreply" \
+        -f "committer[name]=$me" -f "committer[email]=$noreply" --jq .sha)
   gh api "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$new" >/dev/null
   pr=$(gh pr create -R "$REPO" --base main --head "$branch" --title "Restore plain baseline for the demo" \
         --body "Restores the file tree of tag \`demo-baseline\` (created by scripts/reset-demo.sh)." | grep -o '[0-9]*$')
@@ -49,7 +52,8 @@ else
     [ "$state" = "CLEAN" ] && break
   done
   [ "$state" = "CLEAN" ] || { log "  checks did not go green in time (state=$state); PR #$pr left open"; exit 1; }
-  gh pr merge "$pr" -R "$REPO" --squash --author-email "${GIT_AUTHOR_NOREPLY:-chrishm0036@users.noreply.github.com}" >/dev/null && log "  merged PR #$pr"
+  # Rebase merge keeps the commit author (squash would use the account's primary email).
+  gh pr merge "$pr" -R "$REPO" --rebase >/dev/null && log "  merged PR #$pr"
 fi
 
 log "4/4 checking the live site"
