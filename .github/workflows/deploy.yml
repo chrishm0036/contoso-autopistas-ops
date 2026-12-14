@@ -31,7 +31,10 @@ jobs:
           SHORT="${GITHUB_SHA::7}"
           echo "{\"version\": \"1.0.${GITHUB_RUN_NUMBER}\", \"sha\": \"${SHORT}\"}" > app/build_info.json
           cat app/build_info.json
-      - run: zip -qr app.zip app requirements.txt
+      - name: Package app with its dependencies (no build on the server, faster deploys)
+        run: |
+          python -m pip install -r requirements.txt --target .python_packages/lib/site-packages --quiet
+          zip -qr app.zip app requirements.txt .python_packages
       - uses: azure/webapps-deploy@v3
         with:
           app-name: ${{ env.APP_NAME }}
@@ -43,7 +46,7 @@ jobs:
           URL="https://${APP_NAME}.azurewebsites.net/health"
           for i in $(seq 1 40); do
             BODY=$(curl -s -m 15 "$URL" || true)
-            echo "attempt $i: $BODY"
+            echo "attempt $i: ${BODY:0:100}"
             if echo "$BODY" | grep -q "\"sha\":\"${SHORT}\""; then
               echo "OK: new commit ${SHORT} is live"; exit 0
             fi
