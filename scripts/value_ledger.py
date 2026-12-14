@@ -7,6 +7,7 @@ Nothing here is estimated: every cell is an API timestamp or a difference betwee
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -51,6 +52,12 @@ def main():
     nodes = gh("api", "graphql", "-f", f"query={q}")["data"]["repository"]["pullRequest"][
         "closingIssuesReferences"]["nodes"]
     issue_created = ts(nodes[0]["createdAt"][:19] + "Z") if nodes else None
+    if not issue_created:
+        # Fall back to "Closes #N" written in Spanish or English in the PR description.
+        m = re.search(r"(?:closes|fixes|resolves|cierra|resuelve)\s+#(\d+)", pr.get("body") or "", re.I)
+        if m:
+            issue = gh("api", f"repos/{repo}/issues/{m.group(1)}")
+            issue_created = ts(issue["created_at"])
 
     copilot_times = [
         ts(r["submitted_at"]) for r in reviews
@@ -58,8 +65,10 @@ def main():
     ] + [
         ts(c["created_at"]) for c in comments if "copilot" in (c["user"]["login"] or "").lower()
     ]
-    done = [ts(c["completed_at"]) for c in checks if c.get("completed_at")]
-    all_green = bool(checks) and all(c["conclusion"] in ("success", "skipped", "neutral") for c in checks)
+    # The Copilot review check re-runs on every push and is not a merge gate, so it is not counted here.
+    gates = [c for c in checks if "copilot" not in c["name"].lower()]
+    done = [ts(c["completed_at"]) for c in gates if c.get("completed_at")]
+    all_green = bool(gates) and all(c["conclusion"] in ("success", "skipped", "neutral") for c in gates)
 
     deploy_done = health_live = None
     if pr.get("merge_commit_sha"):
@@ -69,9 +78,12 @@ def main():
             for job in jobs:
                 if job["conclusion"] != "success":
                     continue
-                deploy_done = ts(job["completed_at"])
                 for step in job["steps"]:
-                    if step["name"].startswith("Smoke test") and step["conclusion"] == "success":
+                    if step["conclusion"] != "success":
+                        continue
+                    if "webapps-deploy" in step["name"]:
+                        deploy_done = ts(step["completed_at"])
+                    if step["name"].startswith("Smoke test"):
                         health_live = ts(step["completed_at"])
 
     events = [

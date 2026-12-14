@@ -22,7 +22,8 @@ done
 
 log "2/4 reopening demo issues"
 reopened=0
-for n in $(gh issue list -R "$REPO" --state closed --label demo-change --json number --jq '.[].number'); do
+# REST list (not search) so an issue closed seconds ago is still found.
+for n in $(gh api "repos/$REPO/issues?state=closed&labels=demo-change&per_page=50" --jq '.[]|select(.pull_request|not)|.number'); do
   gh issue reopen "$n" -R "$REPO" >/dev/null && log "  reopened issue #$n" && reopened=$((reopened+1))
 done
 [ "$reopened" -eq 0 ] && log "  nothing to reopen"
@@ -48,7 +49,7 @@ else
     [ "$state" = "CLEAN" ] && break
   done
   [ "$state" = "CLEAN" ] || { log "  checks did not go green in time (state=$state); PR #$pr left open"; exit 1; }
-  gh pr merge "$pr" -R "$REPO" --squash >/dev/null && log "  merged PR #$pr"
+  gh pr merge "$pr" -R "$REPO" --squash --author-email "${GIT_AUTHOR_NOREPLY:-chrishm0036@users.noreply.github.com}" >/dev/null && log "  merged PR #$pr"
 fi
 
 log "4/4 checking the live site"
