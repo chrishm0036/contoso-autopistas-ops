@@ -5,24 +5,14 @@ async function getJson(url) {
   return res.json();
 }
 
-function addRow(tbody, values, rowClass) {
+function addRow(tbody, values) {
   const tr = document.createElement("tr");
-  if (rowClass) tr.className = rowClass;
   for (const v of values) {
     const td = document.createElement("td");
-    if (v instanceof Node) td.appendChild(v);
-    else td.textContent = String(v);
+    td.textContent = String(v);
     tr.appendChild(td);
   }
   tbody.appendChild(tr);
-}
-
-// Priority is shown as a text label as well as a colour.
-function priorityBadge(prioridad) {
-  const span = document.createElement("span");
-  span.className = "etiqueta etiqueta-" + prioridad;
-  span.textContent = prioridad;
-  return span;
 }
 
 async function main() {
@@ -35,10 +25,10 @@ async function main() {
   const names = {};
   for (const p of plazas) names[p.id] = p.nombre;
 
-  document.getElementById("kpi-carriles").textContent =
-    resumen.carriles_abiertos + " / " + resumen.carriles_totales;
-  document.getElementById("kpi-criticas").textContent = String(resumen.incidencias_criticas);
-  document.getElementById("kpi-tiempo").textContent = resumen.tiempo_medio_s + " s";
+  document.getElementById("resumen").textContent =
+    "Carriles abiertos: " + resumen.carriles_abiertos + " de " + resumen.carriles_totales +
+    " | Incidencias criticas: " + resumen.incidencias_criticas +
+    " | Tiempo medio: " + resumen.tiempo_medio_s + " s";
 
   const pBody = document.querySelector("#plazas tbody");
   for (const p of plazas) {
@@ -46,16 +36,12 @@ async function main() {
   }
   const iBody = document.querySelector("#incidencias tbody");
   for (const i of incidencias) {
-    addRow(
-      iBody,
-      [i.id, names[i.plaza_id] || i.plaza_id, priorityBadge(i.prioridad), i.descripcion, i.estado, i.abierta_desde],
-      i.prioridad === "critica" && i.estado !== "resuelta" ? "fila-critica" : ""
-    );
+    addRow(iBody, [i.id, names[i.plaza_id] || i.plaza_id, i.prioridad, i.descripcion, i.estado, i.abierta_desde]);
   }
   document.getElementById("pie").textContent =
-    "Versión: " + health.version + " | Commit: " + health.sha;
+    "Version: " + health.version + " | Commit: " + health.sha;
 }
 
 main().catch((err) => {
-  document.getElementById("kpi-carriles").textContent = "Error: " + err.message;
+  document.getElementById("resumen").textContent = "Error: " + err.message;
 });
